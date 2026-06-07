@@ -1,0 +1,283 @@
+/* Ընդհանուր մաքրում */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0d0d0d; /* Շատ հարուստ մուգ ֆոն */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* HEADER & LOGO */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(13, 13, 13, 0.85);
+    backdrop-filter: blur(10px); /* Թանկարժեք ապակու էֆեկտ */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* 3 ԳԻԾ ՄԵՆՅՈՒ (Hamburger Icon) */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* ՍԱՀՈՂ ՄԵՆՅՈՒԻ ՊԱՏՈՒՀԱՆ */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Սկզբում թաքնված է աջ կողմում */
+    width: 300px;
+    height: 100vh;
+    background: #121212;
+    z-index: 200;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    transition: right 0.5s cubic-bezier(0.77,0.2,0.05,1); /* Սահուն բացում */
+}
+
+.side-menu.open {
+    right: 0; /* Բացվում է */
+}
+
+.menu-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.3s;
+}
+
+.menu-close-btn:hover {
+    color: #fff;
+}
+
+.side-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.side-nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.side-nav-links a:hover {
+    color: #c5a880; /* Ոսկեգույն */
+}
+
+/* HERO SLIDER */
+.hero-slider {
+    width: 100%;
+    height: 70vh;
+    position: relative;
+    margin-top: 70px;
+}
+
+.slider-container, .slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.slide-overlay h1 {
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.slide-overlay p {
+    font-size: 1.1rem;
+    color: #ccc;
+    letter-spacing: 1px;
+}
+
+/* ՖԻԼՏՐԵՐԻ ԲԼՈԿ */
+.filters-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 20px;
+}
+
+.gender-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #222;
+    color: #aaa;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #c5a880;
+    border-color: #c5a880;
+    color: #000;
+}
+
+.price-select {
+    background: #111;
+    color: #fff;
+    border: 1px solid #222;
+    padding: 10px 15px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* PRODUCTS GRID */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Սևագիր ապրանքի քարտի սթայլեր (Visual testing-ի համար) */
+.product-card {
+    background: #111;
+    border: 1px solid #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    border-color: #c5a880;
+    transform: translateY(-5px);
+}
+
+/* ՄԵՐ ՄԱՍԻՆ & ԿԱՊ (INFO BOXES) */
+.info-footer-section {
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.info-box h2 {
+    color: #c5a880;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.info-box p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN (Հարմարեցում բոլոր էկրաններին) */
+@media (max-width: 768px) {
+    .slide-overlay h1 {
+        font-size: 2rem;
+    }
+    .filters-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .price-select {
+        width: 100%;
+    }
+    .info-grid {
+        grid-template-columns: 1fr; /* Հեռախոսի վրա բաժինները գալիս են իրար տակ */
+        gap: 30px;
+    }
+}

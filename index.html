@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michelle Perfume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Ձախ կողմում՝ Լոգոն -->
+            <div class="logo-area">
+                <span class="logo-text">MICHELLE</span>
+            </div>
+            
+            <!-- Աջ կողմում՝ 3 գիծ մենյուն (Hamburger) -->
+            <div class="menu-toggle" id="menu-open-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ՍԱՀՈՂ ՄԵՆՅՈՒԻ ՊԱՏՈՒՀԱՆ (Overlay Navigation) -->
+    <div class="side-menu" id="side-navigation">
+        <div class="menu-close-btn" id="menu-close-btn">&times;</div>
+        <nav class="side-nav-links">
+            <a href="#catalog" class="menu-link">Տեսականի</a>
+            <a href="#about" class="menu-link">Մեր Մասին</a>
+            <a href="#contacts" class="menu-link">Կապ Մեզ Հետ</a>
+        </nav>
+    </div>
+
+    <!-- MAIN HERO SLIDER SECTION (Ավտոմատ թերթվող նկարներ) -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1600&auto=format&fit=crop" alt="Perfume 1">
+                <div class="slide-overlay">
+                    <h1>Michelle Perfume</h1>
+                    <p>Էլեգանտություն և Ոճ յուրաքանչյուր կաթիլում</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ՖԻԼՏՐԵՐԻ ԵՎ ԿԱՏԱԼՈԳԻ ԲԱԺԻՆ -->
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            
+            <!-- Ֆիլտրերի հիմնական բլոկը -->
+            <div class="filters-wrapper">
+                <!-- Սեռի Ֆիլտրեր (Տղամարդու, Կանացի, Unisex) -->
+                <div class="gender-filters">
+                    <button class="filter-btn active" data-gender="all">Բոլորը</button>
+                    <button class="filter-btn" data-gender="txamardu">Տղամարդու</button>
+                    <button class="filter-btn" data-gender="kanaci">Կանացի</button>
+                    <button class="filter-btn" data-gender="unisex">Unisex</button>
+                </div>
+
+                <!-- Գնի Ֆիլտր (Աճման / Նվազման) -->
+                <div class="price-filters">
+                    <select id="price-sort" class="price-select">
+                        <option value="default">Սորտավորել ըստ գնի</option>
+                        <option value="asc">Գնի աճմամբ ⬆</option>
+                        <option value="desc">Գնի նվազմամբ ⬇</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ապրանքների ցանցը (Products Grid) -->
+            <div class="products-grid" id="products-container">
+                <!-- Ապրանքները ավտոմատ կավելանան JavaScript-ով -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ՏԵՂԵԿԱՏՎԱԿԱՆ ԲԱԺԻՆՆԵՐ (Մեր մասին / Կապ) -->
+    <section class="info-footer-section">
+        <div class="container info-grid">
+            <!-- Մեր Մասին -->
+            <div class="info-box" id="about">
+                <h2>Մեր Մասին</h2>
+                <p>Michelle Perfume-ը ներկայացնում է բարձրակարգ և շքեղ օծանելիքների բացառիկ տեսականի: Մենք ապահովում ենք անհատական մոտեցում յուրաքանչյուր հաճախորդին՝ օգնելով գտնել ձեր յուրահատուկ բույրը:</p>
+            </div>
+
+            <!-- Կապ Մեզ Հետ -->
+            <div class="info-box" id="contacts">
+                <h2>Կապ Մեզ Հետ</h2>
+                <p>📍 Հասցե՝ Երևան, Հայաստան</p>
+                <p>📞 Հեռախոս՝ +374 (XX) XX-XX-XX</p>
+                <p>📸 Instagram՝ @michelle_perfume</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
